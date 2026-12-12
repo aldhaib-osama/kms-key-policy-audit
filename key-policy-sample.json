@@ -1,0 +1,49 @@
+{
+  "Version": "2012-10-17",
+  "Id": "sample-key-policy",
+  "Statement": [
+    {
+      "Sid": "KeyAdministration",
+      "Effect": "Allow",
+      "Principal": {"AWS": "arn:aws:iam::123456789012:role/key-admin"},
+      "Action": ["kms:Create*", "kms:Describe*", "kms:Put*"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ApplicationDecrypt",
+      "Effect": "Allow",
+      "Principal": {"AWS": "arn:aws:iam::123456789012:role/reports-app"},
+      "Action": "kms:Decrypt",
+      "Resource": "*"
+    },
+    {
+      "Sid": "PartnerAccount",
+      "Effect": "Allow",
+      "Principal": {"AWS": "arn:aws:iam::999999999999:root"},
+      "Action": ["kms:Decrypt", "kms:GenerateDataKey"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "OpenForEveryone",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "kms:*",
+      "Resource": "*"
+    },
+    {
+      "Sid": "ScopedViaService",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "kms:Decrypt",
+      "Resource": "*",
+      "Condition": {"StringEquals": {"kms:ViaService": "s3.eu-west-1.amazonaws.com"}}
+    },
+    {
+      "Sid": "ExplicitDeny",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "kms:ScheduleKeyDeletion",
+      "Resource": "*"
+    }
+  ]
+}
